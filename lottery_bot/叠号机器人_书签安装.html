@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>叠号机器人 - 书签安装</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#0f1218;color:#e0e4ea;padding:20px}
+.container{max-width:480px;margin:0 auto}
+h1{font-size:20px;color:#f0b45a;text-align:center;padding:14px 0}
+.card{background:#1a1f2e;border:1px solid #2a3040;border-radius:10px;padding:16px;margin-bottom:12px}
+.step{font-size:13px;color:#c8d0dc;margin:10px 0;padding:8px 12px;background:#232a3a;border-radius:6px}
+.step b{color:#f0b45a}
+.btn{display:block;padding:14px;background:#f0b45a;color:#1a1f2e;text-align:center;border-radius:8px;font-size:16px;font-weight:700;text-decoration:none;margin:12px 0}
+.note{font-size:12px;color:#6a7380;line-height:1.5}
+code{display:block;padding:8px;background:#232a3a;border-radius:4px;font-size:10px;word-break:break-all;margin:6px 0;max-height:60px;overflow-y:auto}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>叠号追号机器人</h1>
+<div class="card">
+<h2 style="font-size:15px;color:#f0b45a;margin-bottom:8px">安装方法</h2>
+<div class="step"><b>第1步:</b> 点击下方“加入书签”按钮</div>
+<div class="step"><b>第2步:</b> 打开彩票网站，进入下单页面</div>
+<div class="step"><b>第3步:</b> 在浏览器书签栏点击“叠号机器人”</div>
+<div class="step"><b>第4步:</b> 自动运行，不需其他操作</div>
+<a class="btn" href="javascript:(function(){
+  var S={m:1,b:1000,l:0,c:0,p:0,r:0,d:null,t:null,i:0};
+  function $(s){return document.querySelectorAll(s)}
+  
+  
+  function h(a,i){var s={};for(var j=0;j<i.length;j++){if(s[a[i[j]]])return 1;s[a[i[j]]]=1}return 0}
+  function u(a,i){var r=[],s={};for(var j=0;j<i.length;j++){if(!s[a[i[j]]]){r.push(a[i[j]]);s[a[i[j]]]=1}}return r}
+  function sel(d){
+    if(h(d,[0,1,2])&&u(d,[0,1,2]).length>=2)return{d:u(d,[0,1,2]),r:"前三位"}
+    if(h(d,[2,3,4])&&u(d,[2,3,4]).length>=2)return{d:u(d,[2,3,4]),r:"后三位"}
+    if(h(d,[1,2,3])&&u(d,[1,2,3]).length>=2)return{d:u(d,[1,2,3]),r:"中间三位"}
+    return{d:[d[1],d[3]],r:"无叠号"}
+  }
+  function f2(b,d){if(b.length==0)return[d[1],d[3]];if(b.length==1){var a=d.filter(function(x){return x!==b[0]});b.push(a.length?a[0]:d[1]);return b}if(b.length>2)return b.slice(0,2);return b}
+  function jg(b,n){var g=[[0,1,2],[1,2,3],[2,3,4]],t=0;for(var gi=0;gi<3;gi++){var p=g[gi],hp=0;for(var a=0;a<p.length&&!hp;a++)for(var b2=a+1;b2<p.length&&!hp;b2++)if(n[p[a]]==n[p[b2]])hp=1;var od=hp?6:3;for(var di=0;di<b.length;di++){for(var pi=0;pi<p.length;pi++){if(n[p[pi]]==b[di]){t+=od;break}}}}return t-6}
+
+  
+  function rd(){
+    var all=$("*"),best=null;
+    for(var i=0;i<all.length;i++){
+      if(all[i].children&&all[i].children.length>0)continue;
+      var t=(all[i].textContent||"").replace(/\D/g,"");
+      if(t.length>=5&&(!best||t.length<10))best=t.substring(0,5).split("").map(function(c){return parseInt(c)})
+    }
+    if(best&&best.length==5)return best;
+    return null;
+  }
+
+  
+  function fc(text){
+    var a=$("button,a,span,div,li,input");
+    for(var i=0;i<a.length;i++){
+      var t=(a[i].textContent||a[i].value||"").trim();
+      if(!t||t.length>10)continue;
+      if(t==String(text))return a[i];
+      if(t.indexOf(text)>=0)return a[i];
+    }
+    return null;
+  }
+
+  function place(bet){
+    for(var i=0;i<bet.length;i++){
+      var b=fc(bet[i]);if(b){b.click()}
+    }
+    var c=fc("确认")||fc("下单")||fc("投注");if(c)c.click()
+  }
+
+  
+  function show(){
+    var p=document.getElementById("lbp");
+    if(!p){
+      p=document.createElement("div");p.id="lbp";
+      p.style.cssText="position:fixed;top:0;left:0;z-index:999999;background:#222;color:#0f0;padding:6px 10px;font-size:12px;font-family:monospace;border-radius:0 0 4px 0;max-width:280px";
+      p.innerHTML="<div style=display:flex;gap:6px;align-items:center;flex-wrap:wrap><span style=color:#f0b45a;font-weight:700>叠号</span><span id=lbs style=color:#4ade80>●</span><span id=lbb style=color:#fff;font-size:11px>1000</span><span id=lbm style=color:#c890e0;font-size:11px>x1</span><span id=lbr style=color:#888;font-size:10px>0</span><button id=lbc style=background:#f44;border:none;color:#fff;padding:2px 8px;border-radius:3px;cursor:pointer;font-size:11px>停</button></div><div id=lbl style=margin-top:2px;color:#aaa;font-size:10px;max-height:60px;overflow-y:auto></div>";
+      document.body.appendChild(p);
+      document.getElementById("lbc").onclick=function(){S.i=0;document.getElementById("lbs").style.color="#f44";p.style.display="none"}
+    }
+    p.style.display="block";
+  }
+
+  function lg(m){var e=document.getElementById("lbl");if(e)e.innerHTML=m+"<br>"+(e.innerHTML||"").slice(0,500)}
+  function up(){var e1=document.getElementById("lbb");if(e1)e1.textContent=S.b.toFixed(0);var e2=document.getElementById("lbm");if(e2)e2.textContent="x"+S.m;var e3=document.getElementById("lbr");if(e3)e3.textContent=S.r}
+
+  
+  function run(){
+    if(!S.i)return;
+    var d=rd();
+    if(!d){lg("等待...");setTimeout(run,2000);return}
+    var ds=d.join("");
+    if(ds==S.d){setTimeout(run,1500);return}
+    S.d=ds;lg(ds);
+
+    var set={};for(var i=0;i<5;i++)set[d[i]]=1;
+    if(Object.keys(set).length==1){lg("全同号跳过");setTimeout(run,3000);return}
+
+    if(S.t&&S.l){
+      var p=jg(S.l,d);var c=0.32*S.t*2;var pf=p*(c/6);
+      S.b+=pf;if(pf<0){S.c++;if(S.c>S.p)S.p=S.c}else S.c=0;
+      S.m=pf>=0?1:(S.m>=256?1:S.m*2);
+      lg((pf>=0?"+":"")+pf.toFixed(2)+" b:"+S.b.toFixed(2));up()
+    }
+
+    var s=sel(d);var bet=f2(s.d.slice(),d);
+    S.l=bet.slice();S.t=S.m;lg(s.r+"->"+bet.join(",")+"x"+S.m);S.r++;up();
+    place(bet);
+    setTimeout(run,4000);
+  }
+
+  show();S.i=1;lg("启动");
+  setTimeout(run,1000);
+})();">➕ 加入书签</a>
+<p class="note">点击后在书签管理中保存即可</p>
+</div>
+<div class="card">
+<h2 style="font-size:15px;color:#4ade80;margin-bottom:8px">说明</h2>
+<p class="note">- 无需安装任何APP/扩展/工具</p>
+<p class="note">- 任何浏览器都可用（Chrome/小米/UC等）</p>
+<p class="note">- 一键点击即可自动运行</p>
+<p class="note">- 小幅控制面板显示状态</p>
+</div>
+</div>
+</body>
+</html>
